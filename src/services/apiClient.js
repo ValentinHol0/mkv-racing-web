@@ -3,27 +3,66 @@
  */
 import axios from 'axios';
 
-export const TOKEN_KEY = 'mkv_token';
-
 // У dev-режимі Vite проксує /api на Express-сервер (див. vite.config.js)
 const API_BASE_URL = import.meta.env.VITE_API_URL || '/api/v1';
 
-export const http = axios.create({ baseURL: API_BASE_URL, timeout: 10_000 });
+export const http = axios.create({
+  baseURL: API_BASE_URL,
+  timeout: 10_000,
+  withCredentials: true, // httpOnly cookie з refresh token надсилається браузером автоматично
+});
+
+// Access token (JWT, 15 хв) тримаємо лише в пам'яті — не в localStorage, щоб XSS-скрипт
+// не міг його прочитати. Після перезавантаження сторінки його відновлює /auth/refresh.
+let accessToken = null;
+export const setAccessToken = (token) => {
+  accessToken = token;
+};
 
 // Request interceptor: кожен запит автоматично отримує Bearer-токен пілота
 http.interceptors.request.use((config) => {
-  const token = localStorage.getItem(TOKEN_KEY);
-  if (token) config.headers.Authorization = `Bearer ${token}`;
+  if (accessToken) config.headers.Authorization = `Bearer ${accessToken}`;
   return config;
 });
 
-// Response interceptor: 401 → токен недійсний, повідомляємо застосунок про завершення сесії
+// Одночасні запити з простроченим токеном чекають на один спільний /auth/refresh
+let refreshing = null;
+export function refreshSession() {
+  refreshing ??= http
+    .post('/auth/refresh')
+    .then((res) => {
+      setAccessToken(res.data.accessToken);
+      return res.data;
+    })
+    .finally(() => {
+      refreshing = null;
+    });
+  return refreshing;
+}
+
+const NO_RETRY = /^\/auth\/(login|register|steam|refresh|logout)/;
+
+// Response interceptor: 401 → пробуємо тихо оновити сесію і повторити запит один раз;
+// якщо оновити не вдалося — повідомляємо застосунок про завершення сесії.
 http.interceptors.response.use(
   (response) => response,
-  (error) => {
-    if (error.response?.status === 401 && localStorage.getItem(TOKEN_KEY)) {
-      localStorage.removeItem(TOKEN_KEY);
-      window.dispatchEvent(new Event('mkv:unauthorized'));
+  async (error) => {
+    const original = error.config;
+    if (
+      error.response?.status === 401 &&
+      original &&
+      !original._retried &&
+      accessToken &&
+      !NO_RETRY.test(original.url)
+    ) {
+      original._retried = true;
+      try {
+        await refreshSession();
+        return http(original);
+      } catch {
+        setAccessToken(null);
+        window.dispatchEvent(new Event('mkv:unauthorized'));
+      }
     }
     return Promise.reject(error);
   }

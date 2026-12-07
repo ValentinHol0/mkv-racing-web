@@ -32,3 +32,7 @@ cypress/videos/
 
 # MKV API runtime data
 server/db.json
+
+# Локальні змінні оточення
+.env
+server/db.json.tmp
