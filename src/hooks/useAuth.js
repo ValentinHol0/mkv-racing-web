@@ -1,11 +1,11 @@
 import { useCallback, useEffect } from 'react';
-import { http, normalizeError, TOKEN_KEY } from '../services/apiClient';
+import { http, normalizeError, refreshSession, setAccessToken } from '../services/apiClient';
 import { useAppStore } from '../store/useAppStore';
 
 /**
  * useAuthBootstrap — викликається один раз у <App />:
- *  - відновлює сесію пілота за збереженим токеном (GET /auth/me);
- *  - слухає подію 401 від axios-interceptor'а і виконує вихід.
+ *  - відновлює сесію пілота за refresh-cookie (POST /auth/refresh);
+ *  - слухає подію завершення сесії від axios-interceptor'а і виконує вихід.
  */
 export function useAuthBootstrap() {
   const authStatus = useAppStore((s) => s.authStatus);
@@ -14,14 +14,9 @@ export function useAuthBootstrap() {
 
   useEffect(() => {
     if (authStatus !== 'checking') return;
-    if (!localStorage.getItem(TOKEN_KEY)) return logout();
-    http
-      .get('/auth/me')
-      .then((res) => login(res.data))
-      .catch(() => {
-        localStorage.removeItem(TOKEN_KEY);
-        logout();
-      });
+    refreshSession()
+      .then((data) => login(data.user))
+      .catch(() => logout());
   }, [authStatus, login, logout]);
 
   useEffect(() => {
@@ -32,7 +27,8 @@ export function useAuthBootstrap() {
 
 /**
  * useAuth — авторизація пілота: вхід (email/callsign), Steam OpenID, реєстрація, вихід.
- * Стан користувача зберігається в глобальному Zustand-store, токен — у localStorage.
+ * Стан користувача зберігається в глобальному Zustand-store, access token — у пам'яті
+ * apiClient, refresh token — у httpOnly cookie, яку ставить сервер.
  */
 export function useAuth() {
   const { user, isAuthenticated, authStatus, login, logout, openAuthModal, updateUser } =
@@ -42,7 +38,7 @@ export function useAuth() {
     async (path, body) => {
       try {
         const res = await http.post(path, body);
-        localStorage.setItem(TOKEN_KEY, res.data.token);
+        setAccessToken(res.data.accessToken);
         login(res.data.user);
         return res.data.user;
       } catch (e) {
@@ -62,8 +58,14 @@ export function useAuth() {
   );
   const register = useCallback((form) => authenticate('/auth/register', form), [authenticate]);
 
-  const signOut = useCallback(() => {
-    localStorage.removeItem(TOKEN_KEY);
+  // Сервер відкликає refresh token і видаляє cookie; локально виходимо в будь-якому разі
+  const signOut = useCallback(async () => {
+    try {
+      await http.post('/auth/logout');
+    } catch {
+      /* мережа недоступна — все одно завершуємо сесію в інтерфейсі */
+    }
+    setAccessToken(null);
     logout();
   }, [logout]);
 

@@ -12,8 +12,12 @@ const PILOT = {
 describe('AuthModal Component Unit Test', () => {
   beforeEach(() => {
     // Хук useAuth звертається до MKV API — у компонентних тестах відповіді підміняються
-    cy.intercept('POST', '/api/v1/auth/login', { token: 'test.token', user: PILOT }).as('login');
-    cy.intercept('POST', '/api/v1/auth/steam', { token: 'test.token', user: PILOT }).as('steam');
+    cy.intercept('POST', '/api/v1/auth/login', { accessToken: 'test.token', user: PILOT }).as(
+      'login'
+    );
+    cy.intercept('POST', '/api/v1/auth/steam', { accessToken: 'test.token', user: PILOT }).as(
+      'steam'
+    );
   });
 
   it('validates empty inputs and prevents submission', () => {
