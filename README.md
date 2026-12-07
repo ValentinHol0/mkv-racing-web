@@ -56,6 +56,31 @@ npm run test:api   # тести бізнес-логіки (node:test)
 
 ---
 
+## 🔐 Лаб. 7: власний API на Node.js / Express
+
+- Документація API (Swagger UI): http://localhost:4000/api/docs, специфікація OpenAPI — `/api/v1/openapi.json`.
+- Авторизація: JWT access token (15 хв, лише в пам'яті клієнта) + refresh token у httpOnly cookie (7 днів, ротація, виявлення повторного використання). axios-interceptor на 401 тихо оновлює сесію і повторює запит.
+- Валідація запитів (zod), helmet, CORS, обмеження спроб входу, єдиний формат помилок `{ code, message, fields }`.
+- Налаштування — змінні оточення, приклад у `.env.example`.
+- `npm run test:api` — 23 тести: бізнес-логіка + інтеграційні тести HTTP API (supertest).
+
+```text
+server/
+├── index.js          # запуск (listen)
+├── app.js            # createApp(): middleware і маршрути
+├── config.js         # змінні оточення
+├── store.js          # JSON-сховище (db.json) з seed-даними
+├── auth/             # паролі (scrypt), токени (JWT + refresh)
+├── middleware/       # requireAuth, validate (zod), помилки, rate limit
+├── routes/           # auth, catalog, racing, logs
+├── schemas.js        # схеми запитів
+├── openapi.js        # документація OpenAPI 3
+├── logic.js          # бізнес-правила (Лаб. 6)
+└── *.test.js         # тести
+```
+
+---
+
 ## 🛠️ Запланований стек реалізації (до кінця семестру на React)
 
 - **Frontend:** React 18, Vite 5, Pure CSS Modules (без CSS-фреймворків), React Router v6.
