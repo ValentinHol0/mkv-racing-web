@@ -1,0 +1,45 @@
+{
+  "totalLaps": 2,
+  "validLaps": 2,
+  "bestLap": {
+    "id": "548d17ee-65ce-4f35-a9e8-904a229b790f",
+    "userId": "99867190-1abb-4f49-b74c-5e9403668de9",
+    "serverId": "srp-tokyo-01",
+    "carId": "supra-mkv",
+    "timeMs": 227905,
+    "incidents": 0,
+    "valid": true,
+    "createdAt": "2026-12-07T13:58:18.433Z"
+  },
+  "byCar": [
+    {
+      "carId": "supra-mkv",
+      "car": "Toyota Supra MKV (A90)",
+      "topSpeed": "335 km/h",
+      "laps": 2,
+      "bestMs": 227905
+    }
+  ],
+  "recent": [
+    {
+      "id": "548d17ee-65ce-4f35-a9e8-904a229b790f",
+      "userId": "99867190-1abb-4f49-b74c-5e9403668de9",
+      "serverId": "srp-tokyo-01",
+      "carId": "supra-mkv",
+      "timeMs": 227905,
+      "incidents": 0,
+      "valid": true,
+      "createdAt": "2026-12-07T13:58:18.433Z"
+    },
+    {
+      "id": "ea300a75-7d8f-40a8-a376-5ae70fa2fda3",
+      "userId": "99867190-1abb-4f49-b74c-5e9403668de9",
+      "serverId": "srp-tokyo-01",
+      "carId": "supra-mkv",
+      "timeMs": 228210,
+      "incidents": 0,
+      "valid": true,
+      "createdAt": "2026-12-07T13:58:16.669Z"
+    }
+  ]
+}

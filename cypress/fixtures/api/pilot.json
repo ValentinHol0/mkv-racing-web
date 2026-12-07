@@ -1,0 +1,13 @@
+{
+  "id": "99867190-1abb-4f49-b74c-5e9403668de9",
+  "name": "Valentin Holomidov",
+  "callsign": "ApexPredator_UA",
+  "email": "pilot@mkvracing.com",
+  "steamId": "76561198000000001",
+  "rating": 420,
+  "license": "PRO",
+  "allowedClasses": ["S", "A", "B"],
+  "tier": "Level 42 Pro Tier",
+  "safetyScore": 98.4,
+  "selectedCarId": "supra-mkv"
+}
