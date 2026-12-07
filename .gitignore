@@ -36,3 +36,7 @@ server/db.json
 # Локальні змінні оточення
 .env
 server/db.json.tmp
+
+# Звіти покриття коду (Cypress + istanbul)
+coverage/
+.nyc_output/

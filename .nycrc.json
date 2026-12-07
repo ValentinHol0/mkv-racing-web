@@ -1,0 +1,7 @@
+{
+  "include": ["src/**/*.js", "src/**/*.jsx"],
+  "exclude": ["src/main.jsx"],
+  "reporter": ["text", "text-summary", "html", "json-summary", "lcov"],
+  "report-dir": "coverage",
+  "temp-dir": ".nyc_output"
+}

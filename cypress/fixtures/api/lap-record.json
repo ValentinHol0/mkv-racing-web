@@ -1,0 +1,29 @@
+{
+  "lap": {
+    "id": "548d17ee-65ce-4f35-a9e8-904a229b790f",
+    "userId": "99867190-1abb-4f49-b74c-5e9403668de9",
+    "serverId": "srp-tokyo-01",
+    "carId": "supra-mkv",
+    "timeMs": 227905,
+    "incidents": 0,
+    "valid": true,
+    "createdAt": "2026-12-07T13:58:18.433Z"
+  },
+  "valid": true,
+  "isPersonalBest": true,
+  "isServerRecord": true,
+  "ratingDelta": 85,
+  "user": {
+    "id": "99867190-1abb-4f49-b74c-5e9403668de9",
+    "name": "Valentin Holomidov",
+    "callsign": "ApexPredator_UA",
+    "email": "pilot@mkvracing.com",
+    "steamId": "76561198000000001",
+    "rating": 505,
+    "license": "PRO",
+    "allowedClasses": ["S", "A", "B"],
+    "tier": "Level 50 Pro Tier",
+    "safetyScore": 98.4,
+    "selectedCarId": "supra-mkv"
+  }
+}

@@ -1,0 +1,18 @@
+[
+  { "rank": 1, "pilot": "ApexPredator_UA", "carId": "supra-mkv", "timeMs": 228210, "gapMs": 0 },
+  {
+    "rank": 2,
+    "pilot": "Midnight_Rider_JP",
+    "carId": "porsche-gt3rs",
+    "timeMs": 229004,
+    "gapMs": 794
+  },
+  {
+    "rank": 3,
+    "pilot": "GhostRunner_Tbilisi",
+    "carId": "bmw-m5cs",
+    "timeMs": 231450,
+    "gapMs": 3240
+  },
+  { "rank": 4, "pilot": "BayshoreDrifter", "carId": "audi-r8", "timeMs": 233110, "gapMs": 4900 }
+]

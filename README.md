@@ -81,6 +81,20 @@ server/
 
 ---
 
+## 🧪 Лаб. 8: компонентні тести Cypress з покриттям коду
+
+```bash
+npm test                # усі компонентні тести (Cypress, headless)
+npm run test:coverage   # тести + підсумок покриття; HTML-звіт: coverage/index.html
+npx cypress open --component   # інтерактивний режим
+```
+
+- Тести є для кожного компонента (`cypress/component/` повторює структуру `src/`), а також для хуків, `apiClient` і `utils/racing.js`.
+- Відповіді API підміняються через `cy.intercept` даними з `cypress/fixtures/api/` (знятими зі справжнього сервера); запит без підміни отримує 503, тому тести не залежать від запущеного API.
+- Покриття збирає `vite-plugin-istanbul` + `@cypress/code-coverage`, звіт будує `nyc` (налаштування — `.nycrc.json`).
+
+---
+
 ## 🛠️ Запланований стек реалізації (до кінця семестру на React)
 
 - **Frontend:** React 18, Vite 5, Pure CSS Modules (без CSS-фреймворків), React Router v6.

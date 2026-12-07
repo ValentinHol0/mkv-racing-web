@@ -1,0 +1,29 @@
+{
+  "joinUrl": "acmanager://ui/quick/server?server_ip=185.190.140.12&server_port=9601&server_http_port=8082&car=supra-mkv",
+  "license": "PRO",
+  "server": {
+    "id": "srp-tokyo-01",
+    "name": "[MKV] SHUTO REVIVAL | HIGHWAY TRAFFIC",
+    "region": "Japan (Tokyo C1)",
+    "track": "Shuto Expressway C1 Outer Loop",
+    "ip": "185.190.140.12",
+    "port": 9601,
+    "httpPort": 8082,
+    "baseClients": 48,
+    "maxClients": 70,
+    "maxSlots": 170,
+    "basePing": 24,
+    "tickRate": 40,
+    "bubbleRadius": 300,
+    "weather": "Pure 3.10 Rain FX (Wet Road)",
+    "ambientTemp": 19,
+    "roadTemp": 18,
+    "status": "online",
+    "allowedClasses": ["S", "A", "B"],
+    "lapLimitsMs": { "min": 210000, "max": 600000 },
+    "clients": 45,
+    "ping": 28,
+    "freeSlots": 25,
+    "joinUrl": "acmanager://ui/quick/server?server_ip=185.190.140.12&server_port=9601&server_http_port=8082"
+  }
+}
